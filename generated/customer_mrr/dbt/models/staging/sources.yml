@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: salesforce
+    description: Raw salesforce source tables used by generated ETL assets.
+    tables:
+      - name: accounts
+        description: CRM account records synced from Salesforce.
+  - name: stripe
+    description: Raw stripe source tables used by generated ETL assets.
+    tables:
+      - name: charges
+        description: Stripe charge events for customer payments.

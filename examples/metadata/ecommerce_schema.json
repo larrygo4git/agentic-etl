@@ -1,0 +1,120 @@
+{
+  "warehouse": "snowflake",
+  "tables": [
+    {
+      "name": "salesforce.accounts",
+      "description": "CRM account records synced from Salesforce.",
+      "freshness_column": "updated_at",
+      "columns": [
+        {
+          "name": "customer_id",
+          "data_type": "varchar",
+          "description": "Stable customer identifier shared with billing systems.",
+          "sample_values": ["cus_001", "cus_002"]
+        },
+        {
+          "name": "account_id",
+          "data_type": "varchar",
+          "description": "Salesforce account identifier.",
+          "sample_values": ["acc_001", "acc_002"]
+        },
+        {
+          "name": "email",
+          "data_type": "varchar",
+          "description": "Primary billing email.",
+          "sample_values": ["buyer@example.com"]
+        },
+        {
+          "name": "lifecycle_status",
+          "data_type": "varchar",
+          "description": "Lifecycle stage such as trial, active, churned.",
+          "sample_values": ["active"]
+        },
+        {
+          "name": "created_at",
+          "data_type": "timestamp",
+          "description": "Time when the account was created."
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp",
+          "description": "Time when the account was last updated."
+        }
+      ]
+    },
+    {
+      "name": "stripe.charges",
+      "description": "Stripe charge events for customer payments.",
+      "freshness_column": "paid_at",
+      "columns": [
+        {
+          "name": "charge_id",
+          "data_type": "varchar",
+          "description": "Unique Stripe charge identifier.",
+          "sample_values": ["ch_001", "ch_002"]
+        },
+        {
+          "name": "customer_id",
+          "data_type": "varchar",
+          "description": "Stripe customer identifier mapped to CRM customer_id.",
+          "sample_values": ["cus_001", "cus_002"]
+        },
+        {
+          "name": "amount",
+          "data_type": "integer",
+          "description": "Payment amount in cents.",
+          "sample_values": [129900, 9900, 2500]
+        },
+        {
+          "name": "currency",
+          "data_type": "varchar",
+          "description": "ISO currency code.",
+          "sample_values": ["usd"]
+        },
+        {
+          "name": "status",
+          "data_type": "varchar",
+          "description": "Payment status.",
+          "sample_values": ["succeeded", "failed"]
+        },
+        {
+          "name": "paid_at",
+          "data_type": "timestamp",
+          "description": "Timestamp when the payment succeeded or failed."
+        }
+      ]
+    },
+    {
+      "name": "product.subscriptions",
+      "description": "Application subscription state and plan details.",
+      "freshness_column": "updated_at",
+      "columns": [
+        {
+          "name": "subscription_id",
+          "data_type": "varchar",
+          "description": "Unique subscription identifier."
+        },
+        {
+          "name": "customer_id",
+          "data_type": "varchar",
+          "description": "Customer identifier."
+        },
+        {
+          "name": "plan_name",
+          "data_type": "varchar",
+          "description": "Subscription plan."
+        },
+        {
+          "name": "status",
+          "data_type": "varchar",
+          "description": "Subscription status."
+        },
+        {
+          "name": "updated_at",
+          "data_type": "timestamp",
+          "description": "Last subscription update timestamp."
+        }
+      ]
+    }
+  ]
+}

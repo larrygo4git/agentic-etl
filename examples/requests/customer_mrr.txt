@@ -1,0 +1,3 @@
+Create a daily customer MRR pipeline.
+
+Use Salesforce account data and Stripe payment data. The target should be a customer-month revenue mart with one row per customer per month. Only successful payments should count as revenue. Add quality checks for missing customer ids, negative revenue, duplicate customer-month rows, and suspicious amount units.
